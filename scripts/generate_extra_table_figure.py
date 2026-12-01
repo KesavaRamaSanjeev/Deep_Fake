@@ -101,7 +101,7 @@ def main():
             f"{dg_res['3_unified_v31_dg']['cross_dataset']['DFDC_Balanced']['real_spec']:.2f}",
         ],
         [
-            "S4-DG: ConvNeXt-Unified v3.1 DG (Final)",
+            "S4-DG: ConvNeXt-v3.1 DG (Final)",
             f"{s4dg_v['accuracy']:.2f}", f"{s4dg_v['balanced_acc']:.2f}", f"{s4dg_v['auc_roc']:.2f}", f"{s4dg_v['eer']:.2f}",
             f"{dg_res['4_convnext_unified_v31_dg']['cross_dataset']['CelebDF_v2_Balanced']['accuracy']:.2f}",
             f"{dg_res['4_convnext_unified_v31_dg']['cross_dataset']['CelebDF_v2_Balanced']['auc_roc']:.2f}",
@@ -116,7 +116,7 @@ def main():
         colLabels=col_labels,
         loc="center",
         cellLoc="center",
-        colWidths=[0.26] + [0.082] * 9,
+        colWidths=[0.285] + [0.079] * 9,
     )
     table.auto_set_font_size(False)
     table.set_fontsize(9)
@@ -149,6 +149,7 @@ def main():
         "S2 +FPN+SRM+FFT",
         "S3 +Temporal",
         "S4 ConvNeXt-v3",
+        "S3-DG Unified v3.1",
         "S4-DG ConvNeXt-v3.1",
     ]
     mat = np.array([
@@ -156,6 +157,7 @@ def main():
         [v3_res["2_multiscale_forensic"]["test_per_method"][m]["accuracy"] for m in methods],
         [v3_res["3_unified_v3"]["test_per_method"][m]["accuracy"] for m in methods],
         [v3_res["4_convnext_unified_v3"]["test_per_method"][m]["accuracy"] for m in methods],
+        [dg_res["3_unified_v31_dg"]["ffpp_per_method"][m]["accuracy"] for m in methods],
         [dg_res["4_convnext_unified_v31_dg"]["ffpp_per_method"][m]["accuracy"] for m in methods],
     ])
 
