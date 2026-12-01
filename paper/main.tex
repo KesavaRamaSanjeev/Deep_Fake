@@ -910,10 +910,10 @@ and~\ref{fig:master_tbl}.
   \includegraphics[width=\columnwidth]{figures/fig4_confusion_matrices.png}
   \caption{%
     \textbf{Video-Level Confusion Matrices.}
-    \emph{(a)} FF++ Held-Out Test — ConvNeXt v3 (TN=146, FP=4, FN=29, TP=721; Acc=96.33\%).
-    \emph{(b)} FF++ Held-Out Test — ConvNeXt v3.1~DG (TN=147, FP=3, FN=38, TP=712; RealSpec=98.00\%).
-    \emph{(c)} Zero-Shot Celeb-DF v2 — ConvNeXt v3 (TN=383, FP=117, FN=168, TP=332; AUC=78.91\%).
-    \emph{(d)} Zero-Shot DFDC — ConvNeXt v3.1~DG (TN=66, FP=10, FN=25, TP=51; Acc=76.97\%, AUC=84.07\%).
+    \emph{(a)} FF++ Held-Out Test---ConvNeXt v3 (TN=146, FP=4, FN=29, TP=721; Acc=96.33\%).
+    \emph{(b)} FF++ Held-Out Test---ConvNeXt v3.1~DG (TN=147, FP=3, FN=38, TP=712; RealSpec=98.00\%).
+    \emph{(c)} Zero-Shot Celeb-DF v2---ConvNeXt v3 (TN=383, FP=117, FN=168, TP=332; AUC=78.91\%).
+    \emph{(d)} Zero-Shot DFDC---ConvNeXt v3.1~DG (TN=66, FP=10, FN=25, TP=51; Acc=76.97\%, AUC=84.07\%).
   }
   \label{fig:cm}
 \end{figure}
@@ -1035,15 +1035,15 @@ without retraining.
 Table~\ref{tab:gate_per_stage} provides candid insight into the internal
 mechanics of dual-stream fusion:
 \begin{itemize}
-  \item Before DG fine-tuning, ConvNeXt-v3 (`S4`) gates behave negatively on
+  \item Before DG fine-tuning, ConvNeXt-v3 (\texttt{S4}) gates behave negatively on
     unseen domains (disabling both improves DFDC AUC by $+1.40$~pp and Celeb-DF
     by $+1.19$~pp), confirming that high-pass SRM and FFT streams without
     compression augmentation lock onto FF++ $c_{23}$ codec noise.
-  \item Furthermore, in `Unified v3` (`S3`) and `Unified v3.1 DG` (`S3-DG`),
+  \item Furthermore, in Unified v3 (\texttt{S3}) and Unified v3.1~DG (\texttt{S3-DG}),
     active SRM+FFT gates actively boost Celeb-DF v2 AUC ($+0.45$~pp and $+0.39$~pp
-    respectively over `No-Both`), proving the streams provide complementary
+    respectively over \texttt{No-Both}), proving the streams provide complementary
     evidence alongside the weaker EfficientNet+ResNet spatial backbone.
-  \item After v3.1~DG fine-tuning on ConvNeXt (`S4-DG`), the gates flip to
+  \item After v3.1~DG fine-tuning on ConvNeXt (\texttt{S4-DG}), the gates flip to
     \emph{positive} on both FF++ ($98.72\%$ vs.\ $98.70\%$) and Celeb-DF v2
     ($78.70\%$ vs.\ $78.62\%$), and shrink the DFDC penalty threefold from
     $+1.40$~pp to $+0.42$~pp, demonstrating that symmetric codec training
@@ -1059,8 +1059,8 @@ To uphold transparent scientific reporting, we explicitly document five
 empirical limitations observed across our experiments:
 
 \subsection{NeuralTextures Trade-off Under Codec Augmentation}
-Under v3.1~DG, NeuralTextures video accuracy drops from $93.67\%$ (`S4`) to
-$88.33\%$ (`S4-DG`, $-5.34$~pp) while Face2Face and FaceSwap improve. Because
+Under v3.1~DG, NeuralTextures video accuracy drops from $93.67\%$ (\texttt{S4}) to
+$88.33\%$ (\texttt{S4-DG}, $-5.34$~pp) while Face2Face and FaceSwap improve. Because
 NT relies on subtle high-frequency neural rendering artefacts in the lip
 region, aggressive JPEG recompression ($Q$ down to $28$, $p=0.60$) blurs out
 genuine NT traces. Compression-curriculum scheduling (e.g., reserving heavy
@@ -1086,7 +1086,7 @@ full 5{,}000-video test-set evaluations.
 \subsection{Small Empirical Margin of Gate Contribution in ConvNeXt}
 Once paired with an ImageNet-22k ConvNeXt-Small backbone ($49.45$M params),
 the additive AUC margins attributable directly to the SRM and FFT gates at
-inference are modest ($\le 0.08$~pp positive on FF++/Celeb-DF in `S4-DG`,
+inference are modest ($\le 0.08$~pp positive on FF++/Celeb-DF in \texttt{S4-DG},
 and $-0.42$~pp on DFDC), indicating that large modern depthwise ConvNeXt
 kernels already internalize much of the local spectral cue. Adversarially
 domain-invariant gating or input-adaptive conditional gates remain promising
